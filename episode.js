@@ -12,7 +12,7 @@ export const EPISODE = {
       src: '창문 왼쪽에서 두 번째로 큰 화분 밑을 봐.',
       must: 'Which pot: on the left side of the window, second in size.',
       target: 'potC',
-      decoys: { potB: 'the second pot counting from the window', potE: 'the second-biggest pot, but on the right side', potA: 'the pot nearest the window', potD: 'a pot on the right side' } },
+      decoys: { potB: 'took the second pot counting from the window', potE: 'took the second-biggest pot, but on the right side', potA: 'took the pot nearest the window', potD: 'took a pot on the right side' } },
     { id: 15, speaker: 'Note under the pot', tags: ['ORDER', 'CONDITION'], act: true,
       src: '시계가 세 시를 친 다음에만 다이얼을 돌려.',
       must: 'Order: first the clock reaches three, only then the dial.',

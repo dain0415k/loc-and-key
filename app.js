@@ -265,7 +265,7 @@ function panelReport() {
       <div class="quote">\u201c${esc(version(vid).texts[x.lineId])}\u201d</div>
       <div class="barrow"><span>This version</span><div class="bar"><i style="width:${pct(x.decoyShare)}%;background:${col}"></i></div><span>${x.decoyN} of ${x.n} wrong</span></div>
       <div class="barrow"><span>Original</span><div class="bar"><i style="width:${pct(b.decoyShare)}%;background:#7d86a3"></i></div><span>${b.decoyN} of ${b.n} wrong</span></div>
-      ${x.topDecoy ? `<p class="muted" style="margin-top:6px">Most common wrong move: <b style="color:var(--txt)">${esc(SHORT[x.topDecoy.obj])}</b>, ${esc(x.topDecoy.meaning)}.</p>` : ''}
+      ${x.topDecoy ? `<p class="muted" style="margin-top:6px">Most common wrong move: <b style="color:var(--txt)">${esc(SHORT[x.topDecoy.obj])}</b>. Those players ${esc(x.topDecoy.meaning)}.</p>` : ''}
       <p class="muted">Median time to first move ${x.medianTime ?? '\u2013'}s (original ${b.medianTime}s)${x.confusedN ? ` \u00b7 ${x.confusedN} marked it confusing` : ''}</p>
       ${x.hint ? `<div class="hint">${esc(x.hint)}</div>` : ''}
       ${x.flagged || x.check ? `<div class="row"><button class="primary fix" data-line="${x.lineId}">Fix this line</button></div>` : ''}
@@ -322,7 +322,7 @@ function panelTranslate() {
   }).join('')}</ul>
   <h3>Korean original \u00b7 line ${l.id}</h3><div class="src" lang="ko">${esc(l.src)}</div>${chips(l.tags)}
   <p class="muted">${l.act ? `This line has to make clear: <b style="color:var(--txt)">${esc(l.must)}</b>` : l.tags.includes('PLACEHOLDER') ? 'Keep <b style="color:var(--txt)">{coins}</b>. The game puts the number there.' : 'Story line. No puzzle depends on it, so tone matters most.'}</p>
-  ${x?.flagged ? `<div class="hint">${x.decoyN} of ${x.n} players went to <b>${esc(SHORT[x.topDecoy.obj])}</b> first: ${esc(x.topDecoy.meaning)}.</div>` : ''}
+  ${x?.flagged ? `<div class="hint">${x.decoyN} of ${x.n} players went to <b>${esc(SHORT[x.topDecoy.obj])}</b> first. They ${esc(x.topDecoy.meaning)}.</div>` : ''}
   <h3>Your line</h3><textarea class="main" id="lineText" spellcheck="true">${esc(d.texts[l.id])}</textarea>
   <div class="prev">In ${esc(from.label)}: ${esc(from.texts[l.id])}</div>
   <div id="diffBox" class="diff" style="margin-top:6px"></div>
