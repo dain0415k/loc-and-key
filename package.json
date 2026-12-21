@@ -1,0 +1,11 @@
+{
+  "name": "loc-and-key",
+  "version": "0.1.0",
+  "description": "Language learners localize a small escape-room game. Classmates play it, and where they go wrong first shows which sentence lost its meaning.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test core.test.mjs",
+    "build-sample": "node build-sample.mjs"
+  },
+  "license": "MIT"
+}

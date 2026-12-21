@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loc &amp; Key: learn a language by localizing a game</title>
+<meta name="claude:search" content="A playable demo of Loc &amp; Key, a language-learning game where students localize a small escape room from Korean into English. You play the greenhouse room as a tester, read a playtest report that shows which sentence sent players the wrong way, rewrite the line in the game's own text box, and see a teacher view of mistakes by kind of sentence. Dark app interface with a painted room drawn on canvas.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Language learners localize a small escape-room game. Classmates play it, and where they get stuck shows which sentence lost its meaning.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">LOC <b>&amp;</b> <i>KEY</i></span><span class="sub">Episode 2: The Greenhouse · Korean → English</span></div>
+  <nav id="tabs">
+    <button data-tab="play" class="on">1 · Play</button>
+    <button data-tab="report">2 · Playtest report</button>
+    <button data-tab="translate">3 · Translate &amp; patch</button>
+    <button data-tab="teacher">4 · Teacher</button>
+  </nav>
+</header>
+<p class="strip">Demo with a made-up sample class (Team 4 and its playtesters). Nothing is sent anywhere: your plays and translations stay in this browser. <button id="reset" class="link">Reset demo</button></p>
+<main>
+  <section class="stage">
+    <canvas id="scene" width="1280" height="640" aria-label="Greenhouse escape room"></canvas>
+    <div class="stagebar"><span id="stagehint"></span><span class="spacer"></span><button id="nextBtn" class="ghost">Next line ▸</button><button id="confusedBtn" class="ghost">This line confused me</button></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<footer>Loc &amp; Key prototype · no AI grades language here: a sentence works when players who read it do the right thing.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
