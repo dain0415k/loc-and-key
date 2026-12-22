@@ -3,6 +3,7 @@ import { wrapText, fillVars } from './checks.js';
 import { EPISODE, lineById } from './episode.js';
 
 export const W = 1280, H = 640, FLOOR = 470;
+export const DPR = Math.min(2, Math.max(1, globalThis.devicePixelRatio || 1));
 export const FONT = '500 27px Inter, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
 export const BOX = { x: 40, y: 500, w: 1200, h: 124, textW: 1110, lines: 2 };
 
@@ -44,7 +45,7 @@ function plant(c, cx, base, s) {
 let bgCache = null;
 function background() {
   if (bgCache) return bgCache;
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const cv = document.createElement('canvas'); cv.width = W * DPR; cv.height = H * DPR; const c = cv.getContext('2d'); c.scale(DPR, DPR);
   let g = c.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#d6e2d2'); g.addColorStop(1, '#b2c5b0');
   c.fillStyle = g; c.fillRect(0, 0, W, FLOOR);
   g = c.createRadialGradient(525, 160, 10, 525, 160, 420); g.addColorStop(0, 'rgba(255,240,200,0.45)'); g.addColorStop(1, 'rgba(255,240,200,0)');
@@ -71,7 +72,7 @@ function background() {
 
 export function drawRoom(c, st = {}) {
   const hour = st.hour ?? 12;
-  c.drawImage(background(), 0, 0);
+  c.drawImage(background(), 0, 0, W, H);
   // shelf, books, small plant
   c.fillStyle = '#967450'; rr(c, 680, 188, 190, 11, 3); c.fill();
   c.fillStyle = '#785a3c'; c.fillRect(696, 199, 7, 17); c.fillRect(850, 199, 7, 17);
@@ -99,9 +100,17 @@ export function drawRoom(c, st = {}) {
   for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ell(c, 985 + Math.sin(a) * 21, 425 - Math.cos(a) * 21, 1.6, 1.6, '#54402c'); }
   c.strokeStyle = '#54402c'; c.lineWidth = 4; c.beginPath(); c.moveTo(985, 425); c.lineTo(985, 405); c.stroke();
   // door
-  c.fillStyle = '#70543c'; rr(c, 1110, 130, 140, FLOOR - 128, 6); c.fill();
-  c.fillStyle = '#806246'; rr(c, 1124, 146, 112, 130, 4); c.fill(); rr(c, 1124, 290, 112, 160, 4); c.fill();
-  ell(c, 1228, 300, 8, 8, st.keyFound ? '#ffb840' : '#d6b25a');
+  if (st.doorOpen) {
+    const g = c.createLinearGradient(1110, 0, 1250, 0); g.addColorStop(0, '#fff3c8'); g.addColorStop(1, '#ffd98a');
+    c.fillStyle = '#3c2c1e'; rr(c, 1104, 124, 152, FLOOR - 120, 6); c.fill();
+    c.fillStyle = g; rr(c, 1112, 132, 136, FLOOR - 130, 4); c.fill();
+    c.fillStyle = '#70543c'; c.beginPath(); c.moveTo(1112, 132); c.lineTo(1150, 116); c.lineTo(1150, FLOOR + 14); c.lineTo(1112, FLOOR + 2); c.fill();
+    ell(c, 1140, 300, 6, 7, '#ffb840');
+  } else {
+    c.fillStyle = '#70543c'; rr(c, 1110, 130, 140, FLOOR - 128, 6); c.fill();
+    c.fillStyle = '#806246'; rr(c, 1124, 146, 112, 130, 4); c.fill(); rr(c, 1124, 290, 112, 160, 4); c.fill();
+    ell(c, 1228, 300, 8, 8, st.keyFound ? '#ffb840' : '#d6b25a');
+  }
   // watering can
   c.fillStyle = '#6e9692'; rr(c, 520, 420, 56, 48, 8); c.fill();
   c.beginPath(); c.moveTo(576, 432); c.lineTo(604, 408); c.lineTo(609, 414); c.lineTo(578, 446); c.fill();
@@ -113,12 +122,16 @@ export function drawRoom(c, st = {}) {
 function pot(c, id, st) {
   const { cx, pw, ph, top, s } = potGeom(id);
   c.save(); c.filter = 'blur(4px)'; ell(c, cx, FLOOR + 10, pw * 0.48, 8, 'rgba(40,28,16,0.35)'); c.restore();
+  const up = st.lift && st.lift.id === id ? Math.sin(Math.PI * st.lift.k) * 34 : 0;
+  c.save(); c.translate(0, -up);
   plant(c, cx, top - 4, 0.9 + s * 0.9);
   c.fillStyle = '#c46e48'; c.beginPath(); c.moveTo(cx - pw / 2, top); c.lineTo(cx + pw / 2, top); c.lineTo(cx + pw * 0.36, FLOOR + 8); c.lineTo(cx - pw * 0.36, FLOOR + 8); c.fill();
   c.fillStyle = '#aa5a3a'; c.beginPath(); c.moveTo(cx + pw * 0.12, top); c.lineTo(cx + pw / 2, top); c.lineTo(cx + pw * 0.36, FLOOR + 8); c.lineTo(cx + pw * 0.08, FLOOR + 8); c.fill();
   c.fillStyle = 'rgba(226,150,110,0.45)'; c.beginPath(); c.moveTo(cx - pw * 0.40, top + 14); c.lineTo(cx - pw * 0.28, top + 14); c.lineTo(cx - pw * 0.22, FLOOR + 2); c.lineTo(cx - pw * 0.31, FLOOR + 2); c.fill();
   c.fillStyle = '#9e5034'; rr(c, cx - pw / 2 - 6, top - 12, pw + 12, 20, 4); c.fill();
   c.fillStyle = 'rgba(255,240,230,0.8)'; c.font = '700 15px Inter, system-ui, sans-serif'; c.textAlign = 'center'; c.fillText(id.slice(3), cx, top + 40);
+  c.restore();
+  c.textAlign = 'center';
   if ((st.lifted || []).includes(id)) { c.fillStyle = 'rgba(40,30,20,0.6)'; c.font = '600 13px Inter, system-ui, sans-serif'; c.fillText('checked', cx, FLOOR + 28); }
   c.textAlign = 'left';
 }

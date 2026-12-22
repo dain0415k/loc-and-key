@@ -21,14 +21,17 @@
     <button data-tab="teacher">4 · Teacher</button>
   </nav>
 </header>
-<p class="strip">Demo with a made-up sample class (Team 4 and its playtesters). Nothing is sent anywhere: your plays and translations stay in this browser. <button id="reset" class="link">Reset demo</button></p>
+<p class="strip">Demo with a made-up sample class (Team 4 and its playtesters). Nothing is sent anywhere: your plays and translations stay in this browser. <button id="tourBtn" class="link">Take the 2-minute tour</button> · <button id="reset" class="link">Reset demo</button></p>
 <main>
   <section class="stage">
     <canvas id="scene" width="1280" height="640" aria-label="Greenhouse escape room"></canvas>
     <div class="stagebar"><span id="stagehint"></span><span class="spacer"></span><button id="nextBtn" class="ghost">Next line ▸</button><button id="confusedBtn" class="ghost">This line confused me</button></div>
+    <div class="keys" id="keys"><label for="objSel">Without a mouse:</label><select id="objSel"></select><button id="useBtn" class="ghost">Use</button><span class="muted">Press N for the next line.</span></div>
+    <div id="live" class="sr" aria-live="polite"></div>
   </section>
   <aside id="panel"></aside>
 </main>
+<div id="tour" class="tour" role="dialog" aria-label="Guided tour" hidden></div>
 <footer>Loc &amp; Key prototype · no AI grades language here: a sentence works when players who read it do the right thing.</footer>
 <script type="module" src="app.js"></script>
 </body>
