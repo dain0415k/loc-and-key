@@ -155,7 +155,7 @@ function updateBar() {
     return;
   }
   const r = UI.play.run, l = r.shown !== null ? lineById(r.shown) : null;
-  if (r.done) { hintEl.textContent = 'Done. Add your play to the report, or play again.'; nextBtn.disabled = true; confusedBtn.disabled = true; return; }
+  if (r.done) { hintEl.textContent = version(UI.play.version).shared ? 'Done. Send your result code to the team.' : 'Done. Add your play to the report, or play again.'; nextBtn.disabled = true; confusedBtn.disabled = true; return; }
   nextBtn.disabled = false;
   if (l && !l.act) { hintEl.textContent = 'Click the room or press Next to keep reading.'; nextBtn.textContent = 'Next line \u25b8'; }
   else if (l && l.act) { hintEl.textContent = 'Do what the line says: click an object in the room.'; nextBtn.textContent = 'Hide line'; }
