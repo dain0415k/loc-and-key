@@ -23,6 +23,8 @@ const { W: RW, H: RH, drawRoom, drawMarkers, drawDialogue, drawToast, bounds, BO
 const { report } = await import(path.join(ROOT, fs.existsSync(path.join(ROOT, 'src')) ? 'src/analytics.js' : 'analytics.js'));
 const { checkLine } = await import(path.join(ROOT, fs.existsSync(path.join(ROOT, 'src')) ? 'src/checks.js' : 'checks.js'));
 const { lineById, TAG_INFO } = await import(path.join(ROOT, fs.existsSync(path.join(ROOT, 'src')) ? 'src/episode.js' : 'episode.js'));
+const { simulate } = await import(path.join(ROOT, 'tools-simulate.mjs'));
+const SIM = simulate({ difficulty: 'mixed' });
 const sample = JSON.parse(fs.readFileSync(fs.existsSync(path.join(ROOT, 'samples/sample-class.json')) ? path.join(ROOT, 'samples/sample-class.json') : path.join(ROOT, 'sample-class.json'), 'utf8'));
 
 const W = 1920, H = 1080, FPS = 30, XF = 0.5;
@@ -243,6 +245,31 @@ seg('teacher', 8, (c, t) => {
   caption(c, t, 0.4, 'The teacher sees which kinds of sentences broke across the class.', 'Location lines broke most, so that is the next grammar lesson.');
 });
 
+seg('trust', 9, (c, t) => {
+  bg(c, t);
+  text(c, '5 · CAN YOU TRUST A FLAG?', 260, 230, F(700, 22), C.amber, 'left', fadeIn(t, 0.1));
+  para(c, 'Tested on 4,000 simulated classes.', 260, 320, F(700, 58, 'InterDisplay'), C.txt, 1400, 72, fadeIn(t, 0.3));
+  text(c, '5 playtesters, one mistranslated line that misleads 60% of readers. Made-up players, not real learners.', 260, 385, F(500, 28), C.mut, 'left', fadeIn(t, 0.8));
+  const rows = [['Loc & Key: same wrong object, compared with the original', SIM['FLAGGED (Loc & Key rule)']],
+    ['Same threshold, no comparison with the original', SIM['No comparison with the original']],
+    ['Any wrong first move', SIM['Any wrong first move']]];
+  text(c, 'finds the broken line', 1060, 470, F(600, 22), C.mint, 'left', fadeIn(t, 1.2));
+  text(c, 'flags a line that was fine', 1420, 470, F(600, 22), C.coral, 'left', fadeIn(t, 1.2));
+  rows.forEach(([name, v], i) => {
+    const y = 520 + i * 120, a = fadeIn(t, 1.3 + i * 0.6), k = eout((t - 1.5 - i * 0.6) / 1.0);
+    c.save(); c.globalAlpha = a;
+    if (i === 0) { rr(c, 230, y - 22, 1540, 100, 18); c.fillStyle = C.panel2; c.fill(); }
+    para(c, name, 260, y + 26, F(i === 0 ? 700 : 500, 28), i === 0 ? C.txt : C.mut, 760, 36);
+    for (const [x0, val, col] of [[1060, v.found, C.mint], [1420, v.falseFlag, C.coral]]) {
+      c.fillStyle = 'rgba(255,255,255,0.06)'; rr(c, x0, y + 4, 240, 30, 15); c.fill();
+      c.fillStyle = col; rr(c, x0, y + 4, Math.max(30, 240 * val * k), 30, 15); c.fill();
+      text(c, `${Math.round(val * 100 * k)}%`, x0 + 256, y + 30, F(800, 28), C.txt, 'left');
+    }
+    c.restore();
+  });
+  text(c, 'Comparing with players of the original keeps hard puzzles from being blamed on the translation.', 260, 930, F(600, 30), C.txt, 'left', fadeIn(t, 4.2));
+}, [['tick', 1.6], ['tick', 2.2], ['tick', 2.8]]);
+
 seg('end', 7, (c, t) => {
   bg(c, t);
   text(c, 'No AI grades the language.', W / 2, 420, F(800, 76, 'InterDisplay'), C.txt, 'center', fadeIn(t, 0.2));
@@ -273,7 +300,7 @@ function frameAt(T) {
 
 if (process.argv[2] === 'preview') {
   const pv = path.join(OUT, 'preview'); fs.mkdirSync(pv, { recursive: true });
-  for (const [name, t] of [['title', 3], ['problem', 6], ['setup', 4], ['play', 3], ['play', 6.3], ['play', 11], ['report', 4], ['report', 8], ['patch', 5], ['patch', 13], ['retest', 5], ['class', 8], ['teacher', 6], ['end', 5]]) {
+  for (const [name, t] of [['title', 3], ['problem', 6], ['setup', 4], ['play', 3], ['play', 6.3], ['play', 11], ['report', 4], ['report', 8], ['patch', 5], ['patch', 13], ['retest', 5], ['class', 8], ['teacher', 6], ['trust', 7], ['end', 5]]) {
     const i = SEGS.findIndex((s) => s.name === name);
     fs.writeFileSync(path.join(pv, `${name}_${t}.png`), await frameAt(STARTS[i] + t).encode('png'));
   }
