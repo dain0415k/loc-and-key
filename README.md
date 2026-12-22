@@ -27,6 +27,10 @@ Plays and drafts stay in each browser (localStorage). [TEACHER-GUIDE.md](TEACHER
 
 Every object can be used without a mouse (the "Without a mouse" menu under the room, and N for the next line). Dialogue and messages are announced to screen readers. The room is drawn at the screen's pixel density.
 
+## How reliable is the report?
+
+`node tools-simulate.mjs` tests the flag rule on 4,000 simulated classes per setting (made-up players, not real learners). With 5 playtesters and a mistranslated line that misleads 60% of readers, the line is flagged 78% of the time and a line that was translated fine 9% of the time. Without the comparison with the original version, fine lines are flagged 33% of the time. Details and the pilot plan for real classes are in [EVALUATION.md](EVALUATION.md).
+
 ## Run it
 
 Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with any static server, for example `npx serve .`, and open the page.
@@ -43,6 +47,7 @@ runs the tests for the episode logic, the publish checks, the flag rule and the 
 - `game.js`: the room as a small state machine that logs first moves
 - `checks.js`: publish checks (fits the box, keeps placeholders, no leftover Korean)
 - `analytics.js`: the playtest report and flag rule
+- `tools-simulate.mjs`: simulated playtests for the flag rule
 - `share.js`: playtest links and result codes
 - `scene.js`: draws the room on a canvas
 - `app.js`: the four tabs

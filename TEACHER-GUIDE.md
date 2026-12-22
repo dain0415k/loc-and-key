@@ -7,7 +7,7 @@ Demo: https://dain0415k.github.io/loc-and-key/
 ## Before the first lesson
 
 - Open the demo once and take the 2-minute tour (link at the top of the page).
-- Decide who playtests whom. A partner class is best. If you have one class, pair teams so nobody plays their own version.
+- Decide who playtests whom. A partner class is best. If you have one class, pair teams so nobody plays their own version. Aim for **5 or 6 playtesters per version**: with fewer than 5 the report misses more broken lines, and with 6 or more false flags drop to about 5% (see EVALUATION.md).
 - Play the room yourself in the Korean original's English reference (Team 4 v1.1 is close to it), so you know what each instruction asks for.
 
 ## Lesson 1: translate
@@ -26,7 +26,7 @@ Watch for: teams translating word by word and losing "only after", "not" or "sec
 3. At the end each player gets a short result code such as `LK-4kq-cfi-1b0q0v-0` and sends it to the team. The code holds only which object they touched first after each instruction and how long it took. No names.
 4. Teams paste all codes into **Playtest report → Add playtest codes**.
 
-A line is flagged when at least 3 players read it, at least 40% went to a wrong object first, and that is at least 25 points above players of the original. Two "confused me" presses give a check mark.
+A line is **flagged** when at least 3 players read it, at least 40% went to the *same* wrong object first, and that is at least 30 points above players of the original. A **check** mark means the wrong moves are spread out but still high, or two players pressed "confused me". Tell teams that a flag means "look here first", not "this sentence is wrong": in simulated classes about 1 in 11 fine lines still gets flagged, and the version 1.1 retest is the real test.
 
 ## Lesson 3: patch
 

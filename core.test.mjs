@@ -93,3 +93,24 @@ test('one confused player does not flag a line; a mistake also made in the origi
   assert.ok(rep.every((r) => !r.flagged && !r.check));
   const s = lineStats(14, plays); assert.equal(s.decoyN, 1); assert.equal(s.medianTime, 5);
 });
+
+test('flag rule: same wrong object flags, scattered wrong moves only get a check', async () => {
+  const { report } = await import('./analytics.js');
+  const mk = (o14) => ({ first: { 14: { obj: o14, dt: 3 }, 15: { obj: 'clock', dt: 3 }, 16: { obj: 'bookBlue', dt: 3 } }, confused: [] });
+  const base = ['potC', 'potC', 'potC', 'potC', 'potB', 'potC'].map(mk);
+  const same = report(['potB', 'potB', 'potB', 'potC', 'potC'].map(mk), base).find((x) => x.lineId === 14);
+  assert.equal(same.flagged, true);
+  const spread = report(['potA', 'potB', 'potD', 'potC', 'potC'].map(mk), base).find((x) => x.lineId === 14);
+  assert.equal(spread.flagged, false);
+  assert.equal(spread.check, true);
+  const hardOriginal = ['potB', 'potB', 'potB', 'potC', 'potC', 'potC'].map(mk);
+  const sameAsOriginal = report(['potB', 'potB', 'potC', 'potC', 'potC'].map(mk), hardOriginal).find((x) => x.lineId === 14);
+  assert.equal(sameAsOriginal.flagged, false);
+});
+
+test('simulated playtests: comparing with the original cuts false flags', async () => {
+  const { simulate } = await import('./tools-simulate.mjs');
+  const r = simulate({ trials: 600, difficulty: 'mixed' });
+  assert.ok(r['FLAGGED (Loc & Key rule)'].falseFlag < r['No comparison with the original'].falseFlag / 2);
+  assert.ok(r['FLAGGED (Loc & Key rule)'].found > 0.6);
+});
